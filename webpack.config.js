@@ -64,6 +64,10 @@ module.exports = {
                 from: 'public/pic', 
                 to: 'pic',
                 noErrorOnMissing: true 
+              },
+              { 
+                from: 'src/sw.js', 
+                to: path.resolve(__dirname, 'dist') 
               }
             ]
         })

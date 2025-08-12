@@ -64,7 +64,7 @@ export default class Widget {
     this.renderLoading();
     
     try {
-      const response = await fetch('/news');
+      const response = await fetch('http://localhost:3000/news');
       if (!response.ok) throw new Error('Ошибка сервера');
       
       const news = await response.json();

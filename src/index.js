@@ -1,4 +1,5 @@
 import App from './js/app';
+import './css/style.css'
 
 // Регистрация Service Worker
 if ('serviceWorker' in navigator) {

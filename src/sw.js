@@ -1,16 +1,19 @@
-const CACHE_NAME = 'news-widget-v1';
+const CACHE_NAME = 'news-widget-v2';
 const STATIC_CACHE_URLS = [
   '/',
   '/index.html',
-  '/bundle.js',
-  '/css/style.css'
+  '/bundle.js'
 ];
 
 self.addEventListener('install', event => {
-  console.log('Service Worker installing');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(STATIC_CACHE_URLS))
+      .catch(error => {
+        console.error('Cache installation failed:', error);
+        // Пропускаем этап установки при ошибке
+        self.skipWaiting();
+      })
   );
 });
 
@@ -47,16 +50,24 @@ self.addEventListener('fetch', event => {
     );
   }
 
-  // Для данных (/news) используем Network First
-  else if (event.request.url.includes('/news')) {
+  // Для данных (/news) используем Network First с кешированием
+  if (event.request.url.includes('/news')) {
     event.respondWith(
       fetch(event.request)
+        .then(response => {
+          // Клонируем ответ для кеширования
+          const clone = response.clone();
+          caches.open(CACHE_NAME)
+            .then(cache => cache.put(event.request, clone));
+          return response;
+        })
         .catch(() => {
-          return new Response(JSON.stringify({
-            error: 'Network error'
-          }), {
-            headers: { 'Content-Type': 'application/json' }
-          });
+          return caches.match(event.request)
+            .then(cached => cached || new Response(JSON.stringify({
+              error: 'Network error'
+            }), {
+              headers: { 'Content-Type': 'application/json' }
+            }));
         })
     );
   }
