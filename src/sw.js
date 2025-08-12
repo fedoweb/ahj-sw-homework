@@ -1,4 +1,4 @@
-const CACHE_NAME = 'news-widget-v1';
+const CACHE_NAME = 'news-widget-v3';
 const STATIC_CACHE_URLS = [
   '/',
   '/index.html',
@@ -33,6 +33,8 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  
   // Обработка главной страницы
   if (event.request.mode === 'navigate') {
     event.respondWith(
@@ -42,33 +44,27 @@ self.addEventListener('fetch', event => {
     return;
   }
   
+  // Для /news: только сеть, без кеширования
+  if (url.pathname === '/news') {
+    event.respondWith(
+      fetch(event.request)
+        .catch(() => {
+          return new Response(JSON.stringify({
+            error: 'Network error'
+          }), {
+            headers: { 'Content-Type': 'application/json' }
+          });
+        })
+    );
+    return;
+  }
+  
   // Стратегия: Cache First для статики
-  if (STATIC_CACHE_URLS.some(url => event.request.url.includes(url))) {
+  if (STATIC_CACHE_URLS.some(staticUrl => url.pathname === staticUrl)) {
     event.respondWith(
       caches.match(event.request)
         .then(cached => cached || fetch(event.request))
     );
-  }
-
-  // Для данных (/news) используем Network First с кешированием
-  if (event.request.url.includes('/news')) {
-    event.respondWith(
-      fetch(event.request)
-        .then(response => {
-          // Клонируем ответ для кеширования
-          const clone = response.clone();
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put(event.request, clone));
-          return response;
-        })
-        .catch(() => {
-          return caches.match(event.request)
-            .then(cached => cached || new Response(JSON.stringify({
-              error: 'Network error'
-            }), {
-              headers: { 'Content-Type': 'application/json' }
-            }));
-        })
-    );
+    return;
   }
 });
