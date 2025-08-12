@@ -1,0 +1,76 @@
+export default class Widget {
+  constructor(container) {
+    this.container = container;
+  }
+
+  renderLoading() {
+    this.container.innerHTML = `
+      <div class="widget">
+        <div class="header">
+          <div class="title">Новости мира кино</div>
+          <button class="refresh-btn" disabled>Обновить</button>
+        </div>
+        <div class="news-list">
+          <div class="news-item"></div>
+          <div class="news-item"></div>
+          <div class="news-item"></div>
+        </div>
+      </div>
+    `;
+  }
+
+  renderNews(news) {
+    const newsHTML = news.map(item => `
+      <div class="news-item">
+        <h3>${item.title}</h3>
+        <p>${item.content}</p>
+      </div>
+    `).join('');
+
+    this.container.innerHTML = `
+      <div class="widget">
+        <div class="header">
+          <div class="title">Новости мира кино</div>
+          <button class="refresh-btn">Обновить</button>
+        </div>
+        <div class="news-list">${newsHTML}</div>
+      </div>
+    `;
+
+    this.container.querySelector('.refresh-btn')
+      .addEventListener('click', () => this.loadNews());
+  }
+
+  renderError() {
+    this.container.innerHTML = `
+      <div class="widget">
+        <div class="header">
+          <div class="title">Новости мира кино</div>
+          <button class="refresh-btn">Обновить</button>
+        </div>
+        <div class="error-message">
+          Не удалось загрузить данные<br>
+          Проверьте подключение<br>
+          и обновите страницу
+        </div>
+      </div>
+    `;
+
+    this.container.querySelector('.refresh-btn')
+      .addEventListener('click', () => this.loadNews());
+  }
+
+  async loadNews() {
+    this.renderLoading();
+    
+    try {
+      const response = await fetch('/news');
+      if (!response.ok) throw new Error('Ошибка сервера');
+      
+      const news = await response.json();
+      this.renderNews(news);
+    } catch (error) {
+      this.renderError();
+    }
+  }
+}
