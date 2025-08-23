@@ -16,7 +16,7 @@ export default class Widget {
           <div class="news-item">
             <h3 class="preload item-title"></h3>
             <div class="item-content">
-              <img src="/pic/image3.png" alt="" class="preload item-img">
+              <img src="pic/image3.png" alt="" class="preload item-img">
               <p class="preload item-text"></p>
             </div>
           </div>
@@ -24,7 +24,7 @@ export default class Widget {
           <div class="news-item">
             <h3 class="preload item-title"></h3>
             <div class="item-content">
-              <img src="/pic/image3.png" alt="" class="preload item-img">
+              <img src="pic/image3.png" alt="" class="preload item-img">
               <p class="preload item-text"></p>
             </div>
           </div>
@@ -32,7 +32,7 @@ export default class Widget {
           <div class="news-item">
             <h3 class="preload item-title"></h3>
             <div class="item-content">
-              <img src="/pic/image3.png" alt="" class="preload item-img">
+              <img src="pic/image3.png" alt="" class="preload item-img">
               <p class="preload item-text"></p>
             </div>
           </div>
@@ -46,7 +46,7 @@ export default class Widget {
       <div class="news-item">
             <h3 class="item-title">${item.title}</h3>
             <div class="item-content">
-              <img src="${item.image || '/pic/image3.png'}" alt="" class="item-img">
+              <img src="${item.image || 'pic/image3.png'}" alt="" class="item-img">
               <p class="item-text">${item.content}</p>
             </div>
           </div>
