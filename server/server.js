@@ -20,7 +20,8 @@ const app = new Koa();
 const router = new Router();
 
 app.use(cors({
-  origin: 'http://localhost:8080'
+  origin: '*',
+  credentials: true
 }));
 
 // Middleware для задержки ответа
