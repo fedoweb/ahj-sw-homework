@@ -10,7 +10,7 @@ module.exports = {
         path: path.resolve(__dirname, 'dist'),
         publicPath: process.env.NODE_ENV === 'production' ? '/ahj-sw-homework/' : '/',
     },
-    mode: 'development',
+    //mode: 'development',
     devServer: {
         static: {
           directory: path.join(__dirname, 'dist'),

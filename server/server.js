@@ -19,7 +19,7 @@ function generateNews(count = 3) {
 const app = new Koa();
 const router = new Router();
 
-app.use(cors({
+const newLocal = app.use(cors({
   origin: '*',
   credentials: true
 }));
