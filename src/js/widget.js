@@ -11,9 +11,29 @@ export default class Widget {
           <button class="refresh-btn" disabled>Обновить</button>
         </div>
         <div class="news-list">
-          <div class="news-item"></div>
-          <div class="news-item"></div>
-          <div class="news-item"></div>
+          <div class="news-item">
+            <h3 class="preload item-title"></h3>
+            <div class="item-content">
+              <img src="/pic/image3.png" alt="" class="preload item-img">
+              <p class="preload item-text"></p>
+            </div>
+          </div>
+          
+          <div class="news-item">
+            <h3 class="preload item-title"></h3>
+            <div class="item-content">
+              <img src="/pic/image3.png" alt="" class="preload item-img">
+              <p class="preload item-text"></p>
+            </div>
+          </div>
+          
+          <div class="news-item">
+            <h3 class="preload item-title"></h3>
+            <div class="item-content">
+              <img src="/pic/image3.png" alt="" class="preload item-img">
+              <p class="preload item-text"></p>
+            </div>
+          </div>
         </div>
       </div>
     `;
@@ -22,9 +42,12 @@ export default class Widget {
   renderNews(news) {
     const newsHTML = news.map(item => `
       <div class="news-item">
-        <h3>${item.title}</h3>
-        <p>${item.content}</p>
-      </div>
+            <h3 class="item-title">${item.title}</h3>
+            <div class="item-content">
+              <img src="${item.image || '/pic/image3.png'}" alt="" class="item-img">
+              <p class="item-text">${item.content}</p>
+            </div>
+          </div>
     `).join('');
 
     this.container.innerHTML = `
@@ -70,7 +93,7 @@ export default class Widget {
       const news = await response.json();
       this.renderNews(news);
     } catch (error) {
-      this.renderError();
+      setTimeout(() => this.renderError(), 3000);
     }
   }
 }

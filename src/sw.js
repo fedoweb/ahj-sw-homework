@@ -1,4 +1,4 @@
-const CACHE_NAME = 'news-widget-v3';
+const CACHE_NAME = 'news-widget-v1';
 const STATIC_CACHE_URLS = [
   '/',
   '/index.html',
